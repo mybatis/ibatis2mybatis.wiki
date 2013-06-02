@@ -87,7 +87,7 @@ is now:
 </environments>
 ```
 
-####`<sqlMap>`=
+####`<sqlMap>`
 
 ```xml
 <sqlMap resource=... />
