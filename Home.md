@@ -235,7 +235,7 @@ is now:
 
 Note: you can omit `eviction="LRU"` since it is the default.
 
-    * the `<flushOnExecute>` tag is replaced by the `flushCache` attribute for the statements and the cache will be used by all select statements by default.
+The `<flushOnExecute>` tag is replaced by the `flushCache` attribute for the statements and the cache will be used by all select statements by default.
 
 ####Dynamic SQL
 
