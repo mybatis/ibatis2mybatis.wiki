@@ -158,8 +158,6 @@ Although this tag is deprecated, it can be used as in iBatis 2.  However for ver
 There is no getter for property named '...' in 'interface java.util.Map'    
 ```
     
-    This should be solved in MyBatis 3.0.4.  For versions 3.0.3 and earlier the workaround is to explicitly specify `javaType`.
-    
 ####Inline parameters
 
 ```xml
@@ -214,9 +212,7 @@ is now:
 </select>
 ```
 
-    If you're calling an insert procedure that returns a value, you can use `<select>` instead of `<insert>`, but make sure to specify `useCache="false"` and `flushCache="true"`.  You'll also have to force a commit.
-    
-For stored procedures that return a cursor, there is a bug (see issue 30) when using nested result maps (i.e. the output parameter's resultMap contains an `<association>` tag with the `resultMap` attribute).  As long as the issue is not fixed, you have to specify the resultMap of the output parameter on the statement itself as well, or the nested resultMap will not be populated.
+If you're calling an insert procedure that returns a value, you can use `<select>` instead of `<insert>`, but make sure to specify `useCache="false"` and `flushCache="true"`.  You'll also have to force a commit.
     
 ####Caching
     
