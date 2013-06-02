@@ -1,8 +1,8 @@
-This page provides some information that is useful when migrating a project from iBatis 2 to !MyBatis 3.  It is probably not 100% complete.
+This page provides some information that is useful when migrating a project from iBatis 2 to MyBatis 3.  It is probably not 100% complete.
 
 ###Conversion Tool
 
-There is a tool available in the downloads section that will help you to convert your iBATIS 2.x sqlmap files into !MyBatis 3.x xml mapper files.
+There is a tool available in the downloads section that will help you to convert your iBATIS 2.x sqlmap files into MyBatis 3.x xml mapper files.
 
 Get it from http://mybatis.googlecode.com/files/ibatis2mybatis.zip
 
@@ -26,7 +26,7 @@ New sqlMap (`*`.map.xml) DTD:
 
     * Root configuration tag `<sqlMapConfig>` is now `<configuration>`
 
-###Settings=
+####Settings
 
 Within the root configuration tag:
 
@@ -51,7 +51,7 @@ and
 
 can be removed, since the use of namespaces has become mandatory.
 
-###`<typeAlias>`=
+####`<typeAlias>`
 
 `<typeAlias>` must be moved out of the `<sqlMap>` element to `<configuration><typeAliases></typeAliases></configuration>`
 
@@ -66,7 +66,7 @@ can be removed, since the use of namespaces has become mandatory.
 </configuration>
 ```
 
-###`<transactionManager>` and `<dataSource>`=
+####`<transactionManager>` and `<dataSource>`
 
 ```xml
 <transactionManager type="JDBC" commitRequired="false">
@@ -87,7 +87,7 @@ is now:
 </environments>
 ```
 
-###`<sqlMap>`=
+####`<sqlMap>`=
 
 ```xml
 <sqlMap resource=... />
@@ -133,7 +133,7 @@ New:
 </resultMap>
 ```
 
-###Nested resultMaps=
+####Nested resultMaps
 These should now be specified using the `<association>` tag.
 	
 ```xml
@@ -152,15 +152,15 @@ is now:
 </resultMap>
 ```
 
-###`<parameterMap>`=
+####`<parameterMap>`
 Although this tag is deprecated, it can be used as in iBatis 2.  However for versions up to 3.0.3 there is a bug when using `type="map"` and not specifying `javaType` for a parameter.  This will result in
 ```xml
 There is no getter for property named '...' in 'interface java.util.Map'    
 ```
     
-    This should be solved in !MyBatis 3.0.4.  For versions 3.0.3 and earlier the workaround is to explicitly specify `javaType`.
+    This should be solved in MyBatis 3.0.4.  For versions 3.0.3 and earlier the workaround is to explicitly specify `javaType`.
     
-###Inline parameters=
+####Inline parameters
 
 ```xml
 #value#
@@ -172,7 +172,7 @@ is now:
 #{value}
 ```
 
-###`jdbcType` changes=
+####`jdbcType` changes
 
 ```xml
 jdbcType="ORACLECURSOR"
@@ -196,7 +196,7 @@ is now:
 jdbcType="NUMERIC"
 ```
 
-###Stored procedures=
+####Stored procedures
 
     * the `<procedure>` tag doesn't exist anymore.  Use `<select>`, `<insert>` or `<update>`. 
 
@@ -218,7 +218,7 @@ is now:
     
     * for stored procedures that return a cursor, there is a bug (see issue 30) when using nested result maps (i.e. the output parameter's resultMap contains an `<association>` tag with the `resultMap` attribute).  As long as the issue is not fixed, you have to specify the resultMap of the output parameter on the statement itself as well, or the nested resultMap will not be populated.
     
-###Caching=
+####Caching
     
 ```xml
 <cacheModel id="myCache" type="LRU">
@@ -237,7 +237,7 @@ Note: you can omit `eviction="LRU"` since it is the default.
 
     * the `<flushOnExecute>` tag is replaced by the `flushCache` attribute for the statements and the cache will be used by all select statements by default.
 
-###Dynamic SQL=
+####Dynamic SQL
 
 The most common dynamic SQL in my project is `isNotNull`. Here is an example replacement regex:
 
@@ -259,15 +259,15 @@ Also common is the use of `isEqual`, you can replace this by a similar `<if>` ta
 
 ###Java code
 
-###!SqlMapClient###
+####SqlMapClient
 
     * This class doesn't exist anymore.  Use `SqlSessionFactory` instead (see User Guide).
 	
-###Custom type handler=
+####Custom type handler
 
     * Replace interface `TypeHandlerCallback` with `TypeHandler`.  It has slightly different but similar methods.
 	
-###Custom data source factory=
+####Custom data source factory
 
 Old interface: 
 ```xml
