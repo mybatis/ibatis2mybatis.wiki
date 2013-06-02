@@ -216,7 +216,7 @@ is now:
 
     If you're calling an insert procedure that returns a value, you can use `<select>` instead of `<insert>`, but make sure to specify `useCache="false"` and `flushCache="true"`.  You'll also have to force a commit.
     
-    * for stored procedures that return a cursor, there is a bug (see issue 30) when using nested result maps (i.e. the output parameter's resultMap contains an `<association>` tag with the `resultMap` attribute).  As long as the issue is not fixed, you have to specify the resultMap of the output parameter on the statement itself as well, or the nested resultMap will not be populated.
+For stored procedures that return a cursor, there is a bug (see issue 30) when using nested result maps (i.e. the output parameter's resultMap contains an `<association>` tag with the `resultMap` attribute).  As long as the issue is not fixed, you have to specify the resultMap of the output parameter on the statement itself as well, or the nested resultMap will not be populated.
     
 ####Caching
     
