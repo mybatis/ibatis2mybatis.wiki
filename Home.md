@@ -1,6 +1,6 @@
 This page provides some information that is useful when migrating a project from iBatis 2 to MyBatis 3.  It is probably not 100% complete.
 
-###Conversion Tool
+### Conversion Tool
 
 There is a tool available in the downloads section that will help you to convert your iBATIS 2.x sqlmap files into MyBatis 3.x xml mapper files.
 
@@ -8,7 +8,7 @@ Get it from http://mybatis.googlecode.com/files/ibatis2mybatis.zip
 
 The tool is designed around an xslt transformation and some text replacements packaged in an ant task and tries to deliver a good starting point before the more complex work begins.
 
-###New DTDs
+### New DTDs
 
 New sqlMapConfig.xml DTD:
 
@@ -22,11 +22,11 @@ New sqlMap (`*`.map.xml) DTD:
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd"> 
 ```
 
-###Configuration
+### Configuration
 
-    * Root configuration tag `<sqlMapConfig>` is now `<configuration>`
+* Root configuration tag `<sqlMapConfig>` is now `<configuration>`
 
-####Settings
+#### Settings
 
 Within the root configuration tag:
 
@@ -51,7 +51,7 @@ and
 
 can be removed, since the use of namespaces has become mandatory.
 
-####`<typeAlias>`
+#### `<typeAlias>`
 
 `<typeAlias>` must be moved out of the `<sqlMap>` element to `<configuration><typeAliases></typeAliases></configuration>`
 
@@ -66,7 +66,7 @@ can be removed, since the use of namespaces has become mandatory.
 </configuration>
 ```
 
-####`<transactionManager>` and `<dataSource>`
+#### `<transactionManager>` and `<dataSource>`
 
 ```xml
 <transactionManager type="JDBC" commitRequired="false">
@@ -87,7 +87,7 @@ is now:
 </environments>
 ```
 
-####`<sqlMap>`
+#### `<sqlMap>`
 
 ```xml
 <sqlMap resource=... />
@@ -104,14 +104,14 @@ is now:
 ```
 
 
-###Mapping
+### Mapping
 
-    * The root element `<sqlMap>` is now `<mapper>`
-    * The attribute `parameterClass` should be changed to `parameterType`
-    * The attribute `resultClass` should be changed to `resultType`
-    * The attribute `class` should be changed to `type`
-    * the `columnIndex` attribute does not exist anymore for the `<result>` tag 
-    * The `groupBy` attribute has been eliminated.  Here is an example of `groupBy` from a 2.x sqlMap:
+* The root element `<sqlMap>` is now `<mapper>`
+* The attribute `parameterClass` should be changed to `parameterType`
+* The attribute `resultClass` should be changed to `resultType`
+* The attribute `class` should be changed to `type`
+* the `columnIndex` attribute does not exist anymore for the `<result>` tag 
+* The `groupBy` attribute has been eliminated.  Here is an example of `groupBy` from a 2.x sqlMap:
     
 ```xml
 <resultMap id="productRM" class="product" groupBy="id">
@@ -133,7 +133,7 @@ New:
 </resultMap>
 ```
 
-####Nested resultMaps
+#### Nested resultMaps
 These should now be specified using the `<association>` tag.
 	
 ```xml
@@ -152,13 +152,13 @@ is now:
 </resultMap>
 ```
 
-####`<parameterMap>`
+#### `<parameterMap>`
 Although this tag is deprecated, it can be used as in iBatis 2.  However for versions up to 3.0.3 there is a bug when using `type="map"` and not specifying `javaType` for a parameter.  This will result in
 ```xml
 There is no getter for property named '...' in 'interface java.util.Map'    
 ```
     
-####Inline parameters
+#### Inline parameters
 
 ```xml
 #value#
@@ -194,9 +194,9 @@ is now:
 jdbcType="NUMERIC"
 ```
 
-####Stored procedures
+#### Stored procedures
 
-    * the `<procedure>` tag doesn't exist anymore.  Use `<select>`, `<insert>` or `<update>`. 
+* the `<procedure>` tag doesn't exist anymore.  Use `<select>`, `<insert>` or `<update>`. 
 
 ```xml
 <procedure id="getValues" parameterMap="getValuesPM">
@@ -214,7 +214,7 @@ is now:
 
 If you're calling an insert procedure that returns a value, you can use `<select>` instead of `<insert>`, but make sure to specify `useCache="false"` and `flushCache="true"`.  You'll also have to force a commit.
     
-####Caching
+#### Caching
     
 ```xml
 <cacheModel id="myCache" type="LRU">
@@ -233,7 +233,7 @@ Note: you can omit `eviction="LRU"` since it is the default.
 
 The `<flushOnExecute>` tag is replaced by the `flushCache` attribute for the statements and the cache will be used by all select statements by default.
 
-####Dynamic SQL
+#### Dynamic SQL
 
 The most common dynamic SQL in my project is `isNotNull`. Here is an example replacement regex:
 
@@ -253,17 +253,15 @@ Replacement:
 
 Also common is the use of `isEqual`, you can replace this by a similar `<if>` tag.
 
-###Java code
+### Java code
 
-####SqlMapClient
-
-    * This class doesn't exist anymore.  Use `SqlSessionFactory` instead (see User Guide).
+#### SqlMapClient
+* This class doesn't exist anymore.  Use `SqlSessionFactory` instead (see User Guide).
 	
-####Custom type handler
-
-    * Replace interface `TypeHandlerCallback` with `TypeHandler`.  It has slightly different but similar methods.
+#### Custom type handler
+* Replace interface `TypeHandlerCallback` with `TypeHandler`.  It has slightly different but similar methods.
 	
-####Custom data source factory
+#### Custom data source factory
 
 Old interface: 
 ```java
